@@ -1,0 +1,45 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+
+//成员函数作为友元的情况
+//peoplefiend 的某个函数能够访问-》people的某个私有成员变量
+
+class People;
+
+class PeopleFriend{
+public:
+    
+    void visitAll(People* p);
+
+};
+
+
+class People{
+friend void PeopleFriend::visitAll(People* p);
+public:
+    string m_House;
+    People():m_House("别墅"),m_Car("法拉利") {};
+
+
+private:
+    string m_Car;
+
+};
+
+void PeopleFriend::visitAll(People* p){
+         cout << "有朋友来访问你的房子"<< p->m_House << endl;
+         cout << "有朋友来访问你的车子"<< p->m_Car << endl;
+    }
+
+
+int main(){
+    People p;
+    PeopleFriend pf;
+    pf.visitAll(&p);
+    return 0;
+}

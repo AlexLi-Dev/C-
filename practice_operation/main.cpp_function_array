@@ -1,0 +1,95 @@
+#include<iostream>
+#include<iomanip>
+
+
+/*
+    主要是写函数相关的内容
+*/
+
+
+using namespace std;
+
+/*
+
+1. 返回值类型 函数名(参数列表)
+{
+    函数体
+    return 表达式
+}
+
+*/
+
+
+
+/*
+    值传递
+
+*/
+
+/*
+    函数的声明
+    int add(int,int); //就是省略函数体代码
+    有时候，在调用函数时，由于代码执行顺序的问题，需要提前声明
+*/
+
+
+
+/*
+    int a;
+    scanf_s("%d",&a); //使用scanf时会爆出警告
+
+    scanf("%d",&a); //需要 #define _CRT_SECURE_NO_WARNINGS
+
+    char str1[100];
+    strcpy(str1,"hahahah");
+
+
+    printf("%.2lf\n")
+*/
+
+
+/*
+#include<algorithm>
+#include<string>
+int main(){
+    string s;
+    while(cin>>s){
+    string.sort(s.begin(),s.end());
+    cout << s[0] << endl;
+    }
+
+}
+*/
+
+int sum(int n)
+{
+    int ret = 0;
+    for(int i=1;i<=n;++i){
+        ret += i;
+    }
+    return ret;
+}
+
+int max(int a,int b)
+{
+    return a > b?a:b;
+}
+
+
+int add(int a,int b)
+{
+    return a + b;
+}
+
+void hello()
+{
+    cout << "hello world" << endl;
+}
+
+int main(){
+    hello();
+    cout << add(1,2) << endl;
+    cout << max(1,2) << endl;
+    cout << sum(3) << endl;
+    return 0;
+}

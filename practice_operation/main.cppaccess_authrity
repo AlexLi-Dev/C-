@@ -1,0 +1,102 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+//封装，多态，继承
+
+//继承
+// B->A B is A
+// A是父类，基类 例如：名字(public)，房子(protected)，支付密码(private)
+// B是子类，派生类 例如： 公有，保护，私有
+
+
+
+/*
+struct && class
+
+struct 默认是公共类
+class  默认是私有的
+
+实验：
+class C{
+    int m_a;
+}
+
+struct S{
+    int m_a;
+
+    void func(){
+        m_a = 666;
+    }
+}
+
+
+
+*/
+
+
+
+
+class Hero{
+    //访问权限 public private protected
+    //公共权限 public 类内可以访问，类外也可以访问
+    //私有权限 private 类内可以访问，类外不可以访问
+    //保护权限 protected 类内可以访问，类外不可以访问,子类可以访问
+public:
+    //属性
+        int m_Id; // m -> member
+        int m_Hp;
+    //行为
+    void addHp(int hp){
+        m_Hp += hp;
+    };
+    void subHp(int hp){
+        m_Hp -=hp;
+    };
+
+};
+
+class People{
+
+public:
+    int m_Id;
+
+protected:
+    int m_house_id;
+
+
+private:
+    int m_paypass;
+
+};
+
+class Son: public People{
+    void func(){
+        m_Id = 1;
+        m_house_id =2;
+        //m_paypass = 1314;//私有成员，子类不能访问
+    };
+};
+
+
+int main(){
+    //实例化：通过类来生成对象的过程
+    Hero h;
+    //访问对象的属性
+    h.m_Id = 5;
+    h.m_Hp = 10;
+    h.addHp(5);
+    cout << h.m_Hp << endl;
+    return 0;
+
+    People p;
+    p.m_Id = 1;
+   // p.m_house_id=1;
+   // p.m_paypass = 1;
+   People* ptr = &p;
+   ptr->m_Id = 10;
+   cout << ptr->m_Id << endl;
+}

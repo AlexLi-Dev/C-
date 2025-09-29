@@ -1,0 +1,41 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+class Hero{
+
+
+//接口、方法、函数 是同一个概念
+    // 1.可以控制读写权限
+    // 2.可以检测数据的有效性
+
+public:
+    void SetName(string name){
+        m_Name = name;
+    }
+    string GetName(){
+        return m_Name;
+    }
+
+
+
+private:
+    string m_Name; //可读写
+    int m_SkillCount; //只读
+    int m_Speed;  //只写
+
+    
+
+
+};
+
+int main(){
+    Hero h;
+    h.SetName("xiaoming");
+    string getname = h.GetName();
+    cout << getname << endl;
+    return 0;
+}

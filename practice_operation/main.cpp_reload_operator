@@ -1,0 +1,78 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+/*
+    运算符重载是一种多态的实现方式
+
+*/
+
+/*
+
+int main(){
+    int a=520,b=1314;
+    cout << a+b << endl;
+
+    //字符串拼接
+    string c = "520",d="1314";
+    cout << c+d << endl;//字符串拼接的+，就是用到了字符重载
+
+    return 0;
+}
+*/
+
+
+class Complex{
+friend Complex operator+(Complex& a,Complex& b);
+//friend void operator<<(ostream& cout,Complex& b);
+friend ostream& operator<<(ostream& cout,Complex& b);
+
+public:
+    Complex(): real(0),image(0) {}
+    Complex(int real,int image){
+        this->real = real;
+        this->image = image;
+    }
+    //Complex add(Complex& other){
+    //Complex operator+(Complex& other){
+    //    Complex ret;
+    //    ret.real = this->real + other.real;
+    //    ret.image = this->image + other.image;
+    //    return ret;
+   // }
+
+    void Print(){
+        cout << real << "+" << image<<"i" << endl;
+    }
+
+private:
+    int real,image;
+};
+
+Complex operator+(Complex& a,Complex& b){
+    Complex ret;
+    ret.real = a.real + b.real;
+    ret.image = a.image + b.image;
+    return ret;
+};
+//void operator<<(ostream& cout,Complex& a){
+//    cout <<a.real << "+" << a.image << 'i' <<endl;
+//};
+ostream& operator<<(ostream& cout,Complex& a){
+    cout <<a.real << "+" << a.image << 'i' <<endl;
+    return cout;
+};
+
+
+int main(){
+    Complex C1(12,12);
+    Complex C2(13,13);
+    //Complex ret = C1.add(C2);
+    Complex ret = C1 + C2;
+    ret.Print();
+   // cout << ret;
+    cout << ret<<endl;
+    return 0;
+}

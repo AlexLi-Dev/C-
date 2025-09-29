@@ -1,0 +1,52 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+
+class Hero{
+public:
+    //构造函数
+        /*
+        注意点：
+            1.函数名称与类名保持一致
+            2.返回值类型不需要写
+            3.也可以在Hero(string name)中传递参数，实现有餐函数
+            4.构造函数可以有参数
+            5.可以有多个构造函数
+
+
+        */
+    Hero(){
+       m_Name = "xiaoming";
+       m_SkillCount = 2;
+       cout << " Hero实例构造完毕"<<m_SkillCount << endl;
+    }
+    Hero(string name){
+       m_Name = name;
+       m_SkillCount = 2;
+       cout << m_Name << " Hero实例构造完毕" << endl;
+    }
+
+    //析构函数
+        /*
+            1.析构函数就是加上～
+            2. 不能有参数
+        */
+    ~Hero(){
+        cout <<"实例被删除"<< endl;
+    }
+
+
+private:
+    string m_Name;
+    int m_SkillCount;
+};
+
+int main(){
+    Hero h;
+    Hero h2("haha");
+    return 0;
+}

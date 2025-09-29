@@ -1,0 +1,63 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+/*
+union DataU{
+    int i;
+    double d;
+    char s[];
+};
+
+int main(){
+    cout << sizeof(DataU) << endl;
+    DataU du;
+    du.s[0] = 255;
+    du.s[1] = 1;
+    du.s[2] = 0;
+    du.s[3] = 0;
+    cout << du.i << endl;
+    du.i = 256;
+    cout << (int)du.s[0] << (int)du.s[1] << endl;
+    return 0;
+}
+*/
+
+struct Info{
+    char _name[20];
+    int _role;
+    union{
+        double score;
+        char course[20];
+    }_sc;
+
+    //定义构造函数
+    Info(const char name[20],int role,double s,const char c[20]){
+        strcpy(_name,name);
+        _role = role;
+        if(s > 0) _sc.score = s;
+        if(strlen(c) > 0) strcpy(_sc.course,c);
+    }
+};
+
+int main(){
+    Info a[4]={
+        Info("周老师",0,-1,"CGaGa"),
+        Info("周老师",0,-1,"Python"),
+        Info("周同学",1,90,""),
+        Info("消同学",1,88,""),
+    };
+    for(int i =0;i<4;++i){
+        if(a[i]._role == 0) {
+           cout <<  a[i]._name <<"是一名老师,他是教"<<a[i]._sc.course<<"的老师" << endl;
+        }
+        if(a[i]._role == 1) {
+           cout <<  a[i]._name <<"是一名学生,他的得分是"<<a[i]._sc.score << endl;
+        }
+
+
+    }
+    return 0;
+}

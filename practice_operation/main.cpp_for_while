@@ -1,0 +1,55 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+using namespace std;
+
+/*
+    循环语句
+    while
+    do while
+    for
+        break
+        continue
+*/
+
+
+int main(){
+    cout << "hello world"<< endl;
+    cout << "--while-- 如下:" <<endl;
+    int n= 1;
+    while(n<10)
+    {
+        cout << n << endl;
+        ++n;
+    }
+
+    n=1;
+    cout << "--do-while-- 如下:" <<endl;
+    do
+    {
+     cout << n  << endl;
+     ++n;
+    }while(n<10);
+    
+    int a;
+    int b;
+    cout << "--for-- 如下:" <<endl;
+    for (a=0,b=0,n=1;n<10;n++){
+     cout << n  << endl;
+    }
+
+    
+    /*
+    break: 
+        
+
+
+    continue:
+
+
+
+    */
+
+
+    return 0;
+}

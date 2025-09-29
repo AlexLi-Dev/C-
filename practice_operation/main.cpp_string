@@ -1,0 +1,23 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+
+using namespace std;
+
+
+int main(){
+    char zy = '\t';
+    cout << "ASCII码: " << static_cast<int>(static_cast<unsigned char>(zy)) << endl;
+    cout << "转为十六进制输出为: "
+    << endl
+    << showbase << hex
+    << static_cast<int>(static_cast<unsigned char>(zy))
+    << endl;
+    char a[] = "英雄算法联盟";
+    cout << a << endl;
+    cout << noshowbase <<sizeof(a) <<endl;
+
+    string str1 = "夜深人静写代码";
+    cout << str1 + ":" <<endl;
+    return 0;
+}

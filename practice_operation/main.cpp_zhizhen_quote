@@ -1,0 +1,114 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+using namespace std;
+//引用:引用给变量取个别名
+//语法：&
+// 数据类型& 变量名=变量;
+// 引用避免了指针出现 空指针的现象
+// STL中大量使用了引用，需要好好理解
+
+/*
+
+using namespace std;
+
+int main(){
+    int a = 1314;
+    int& b = a;
+    cout << a <<"\t" << b << endl;
+    b=520;
+    cout << a << "\t" <<b << endl;
+    printf("%p\n",&a);
+    printf("%p\n",&b);
+
+
+    int v1=3,v2 =6;
+    int& v3 = v1;
+    v3 =v2;
+    cout <<v1<<v2<<v3<<endl;
+
+
+//引用的本质就是一个指针常量
+//    int* const quote = &a;
+//      *quote = 120
+    return 0;
+}
+*/
+
+/*
+
+int countAndSum(int arr[],int size, int target,int& count){
+   int sum = 0;
+   for(int i = 0;i<size;++i){
+        if(arr[i]== target){
+            count++;
+            sum += arr[i];
+        }
+   };
+   return sum;
+    
+};
+
+int main(){
+    int arr[] = {1,2,3,2,5,6,7,2,9,10};  
+    int c = 0;
+    cout << countAndSum(arr,10,2,c) << endl;
+    return 0;
+}
+
+*/
+
+/*
+
+// 引用作为函数返回值
+int& getArrayValue(int arr[],int index){
+    return arr[index];
+}
+
+int main(){
+    int a[] = {8,7,6,5,4,3,2,1};
+    cout << getArrayValue(a,3) << endl;
+    getArrayValue(a,3)=999;
+    cout << getArrayValue(a,3) << endl;
+    cout << a[3] << endl;
+    return 0;
+}
+
+*/
+
+
+//常量引用: 常量指针常量
+/*
+struct S{
+    int a,b,c,d,e,f;
+};
+
+void printS(const S& s){
+    //要防止无意更改，所以需要使用const
+    cout << s.a << s.b<<s.c<<s.d<<s.e<<s.f<<endl;
+}
+
+int main(){
+    S s = {1,2,3,4,5,6};
+   printS(s);
+    return 0;
+}
+*/
+
+//指针引用
+
+void allocMemory(char*& ptr,int bytes){
+    ptr = new char[bytes];
+}
+
+void test1(){
+    char* p =NULL;
+    allocMemory(p,5);
+    cout << (void *)p << endl;
+};
+
+int main(){
+    test1();
+    return 0;
+}

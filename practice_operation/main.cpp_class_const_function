@@ -1,0 +1,27 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+
+//常函数
+
+
+class Hero{
+public:
+    Hero(): m_Hp(0) {}; //这是一种初始化列表的写法
+    int getHp() const {
+        //m_Hp = m_Hp + 1;
+        return m_Hp;
+    }
+private:
+    int m_Hp;
+
+};
+
+int main(){
+
+    return 0;
+}

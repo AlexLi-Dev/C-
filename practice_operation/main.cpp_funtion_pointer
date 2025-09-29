@@ -1,0 +1,63 @@
+#include<iostream>
+#include<iomanip>
+
+using namespace std;
+/*
+//函数指针的定义
+double (*ptr)(int a,int b,int c);
+//函数指针类型的定义
+typedef double (*tptr)(int a,int b,int c);
+double cc(int a,int b,int c){
+    cout << a << b << c << endl;
+    return 0.0;
+};
+
+int main(){
+    ptr=cc;
+    tptr tpf =cc;
+    cout << "cc: " << ptr << endl;
+    ptr(2,2,3);
+    tpf(3,3,3);
+
+}
+*/
+
+//函数指针数组
+typedef void (*fptrs[56])(int a,int b,double c,float d,char e);
+typedef void (*fptrs2)(int a,int b,double c,float d,char e);
+void func1(int a,int b,double c,float d,char e){
+    cout << "func1" <<endl;
+};
+void func2(int a,int b,double c,float d,char e){
+
+    cout << "func2" <<endl;
+};
+void func3(int a,int b,double c,float d,char e){
+    cout << "func3" <<endl;
+};
+
+
+int main(){
+   fptrs fps  = {func1,func2,func3};
+    cout << fps[0] << endl;
+    cout << fps[1] << endl;
+    cout << fps[2] << endl;
+    cout << fps[3] << endl;
+    printf("%p\n",fps[0]);
+    printf("%p\n",fps[1]);
+    printf("%p\n",fps[2]);
+    printf("%p\n",fps[3]);
+
+
+   fptrs2 fps2[10]  = {func1,func2,func3};
+    cout << fps2[0] << endl;
+    cout << fps2[1] << endl;
+    cout << fps2[2] << endl;
+    cout << fps2[3] << endl;
+    printf("%p\n",fps[0]);
+    printf("%p\n",fps[1]);
+    printf("%p\n",fps[2]);
+    printf("%p\n",fps[3]);
+    return 0;
+}
+

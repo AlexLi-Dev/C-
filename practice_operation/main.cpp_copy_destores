@@ -1,0 +1,76 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+class Hero{
+public:
+    //默认构造函数
+    Hero(){
+        cout << "Hero 默认构造函数调用完毕!" << endl;
+    }
+    
+    //有参构造函数
+    Hero(string name){
+       m_Name = name;
+       cout << "Hero 有参构造函数调用完毕!" << endl;
+    }
+
+/*
+    拷贝构造函数的定义
+        类名(const 类型& 变量名){}
+        由于const的存在，所以不能修改此值了
+        单我们可以取出来赋值给另外一个参数
+
+    拷贝构造函数的调用时机：
+        用已经创建的对象来初始化对象
+        函数的传参
+        函数的返回值
+        如果没有产生新的对象，就触发拷贝构造函数
+        
+*/
+
+    Hero(const Hero& h){
+       m_Name = h.m_Name; 
+       cout << "Hero 拷贝构造函数调用完毕"<<endl;
+    }
+
+private:
+    string m_Name;
+
+};
+void func1() {
+    cout << "func1" << endl;
+    Hero h1("xiaoming");
+    Hero h2(h1);
+};
+
+void test1(Hero h){};
+void test2(Hero* h){};
+Hero test3(){
+    Hero h("haha");
+    return h;
+};
+
+void func2(){
+    cout << "func2" << endl;
+    Hero h1;
+    test1(h1);
+    test2(&h1);
+
+};
+
+void func3(){
+    cout << "func3" << endl;
+    Hero h = test3();
+    //这本身是会调用拷贝函数的，但是被编译器优化来
+}
+
+int main(){
+    func1();
+    func2();
+    func3();
+    return 0;
+}

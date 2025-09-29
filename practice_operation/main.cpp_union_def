@@ -1,0 +1,39 @@
+#include<iostream>
+#include<iomanip>
+#include<algorithm>
+
+using namespace std;
+
+struct DataS{
+    int i;
+    double d;
+    char s[10];
+};
+
+union DataU{
+    int i;
+    double d;
+    char s[10];
+    //联合体的内存是共享的，修改一个，其他的就会收受到影响
+};
+union DataC{
+    int i;
+    double d;
+    char s[10];
+    //联合体的内存是共享的，修改一个，其他的就会收受到影响
+}a,b,c;
+union {
+    int i;
+    double d;
+    char s[10];
+    //联合体的内存是共享的，修改一个，其他的就会收受到影响
+}a,b,c;
+
+int main(){
+
+    DataS ds;
+    cout << &ds.i <<"," << &ds.d << "," << (void *)ds.s << endl;
+    cout << &ds.i <<"," << &ds.d << "," << (int *)ds.s << endl;
+//    cout << &ds.i <<"," << &ds.d << "," << ds.s << endl;
+    return 0;
+}

@@ -1,0 +1,45 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+
+//代码区
+void printMessage(){
+    cout << "hello world" << endl;
+    //1.代码区的代码运行起来之后，就无法修改了，这个叫只读
+    //2.运行多个程序时，代码是共享的
+}
+
+int main(){
+    
+}
+
+//全局区
+    //1.全局变量、静态变量、常量 存在堆中
+
+
+
+//栈区
+    //由操作系统来控制生命周期
+    //1.局部变量、局部常量、形参
+
+
+//堆区
+    //由程序员来控制生命周期
+    //c语言中malloc（申请） free（释放）
+    // c++语言中 new（申请）delelte（释放）
+    /*
+    int main(){
+        int *ptr =new int(1314);
+        *ptr=520;
+        cout << *ptr << endl;
+        delete ptr;
+        ptr = NULL; //方便于别人使用时，先判断一下是否为空，为空就不是使用了
+        return 0;
+    }
+
+    */
+

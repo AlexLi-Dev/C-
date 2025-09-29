@@ -1,0 +1,60 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+
+using namespace std;
+
+int main(){
+
+    int a = 6;
+    int b = 9;
+    cout << a+ b << endl;
+    cout << a - b <<endl;
+    cout << a * b << endl;
+    cout << a / b << endl;
+    
+    //取模
+    cout << a%b << endl;
+
+
+    cout << "递增递减运算符" << endl;
+    int i = 1;
+    int j = 2;
+    i++;  //++i比i++效率高一些
+    cout << i << endl;
+    ++i;
+    cout << i << endl;
+    j--;
+    cout << j << endl;
+    --j;
+    cout << j << endl;
+
+
+    //条件赋值
+    int c = (i>j)? 1:0;
+    cout << c << endl;
+
+
+    //逻辑运算
+    int v1 = 1;
+    int v2 = 2;
+    /*
+    && 非运算
+    || 或运算
+    !  非运算
+    */
+    cout << (v1 && v2) <<endl;
+    cout << (v1 || v2)  << endl;
+    cout << (!v1) << endl;
+
+
+    //逗号运算
+    //逗号运算，就是取最后右边表达式值，我自己想想，应该要有依赖关系才有意义
+    int v3 = 1;
+    v3 = (5 - 6,8 + 9,100 / 7);
+    cout << v3 << endl;
+
+
+
+    return 0;
+}

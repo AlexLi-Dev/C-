@@ -1,0 +1,77 @@
+#include<iostream>
+#include<iomanip>
+
+/*
+  "一维数组与二维数组"
+*/
+
+
+using namespace std;
+
+int main(){
+
+
+    cout << "下面是一维数组的知识点"<<endl;
+    /*
+    1.数组的定义
+     数组类型 数组名 [数字 / 常量表达式]
+    */
+    int arr_v1[1024]={1,2,3,4,45};
+    double arr_v2[520];
+    char arr_v3[1214];
+    //char arr_v1[1024]; //这里回报错误，因为同名了 
+
+    //以下验证结果是支持并排验证值的
+    int x[10],y[10];
+    int a=1,b=1;
+    /*
+    2.数组元素的访问
+      数组名[下标]
+    */
+    for(int i=0;i<5;++i){
+        cout << arr_v1[i] << endl;
+    }
+
+    /*
+    3.逆序输出
+     输出一个n(n<100),和n个数，请逆序输出这个n个数
+    */
+    //int n;
+    //int arr_v4[10];
+    //cin >> n;
+    //for(int i=0;i<n;++i){
+    //    cin >> arr_v4[i];
+    //    }
+    //for(int i=n-1;i>=0;--i){
+    //    cout << arr_v4[i]<<endl;
+    //}
+
+    cout << "----------------------"<<endl;
+
+    cout << "下面是二维数组的知识点"<<endl;
+
+    /*
+    1.二维数组的定义
+      数组类型 数组名[行][列]
+    */
+    int arr[3][4];
+    for(int i=0;i<3;++i){
+        for(int j=0;j<4;++j){
+            arr[i][j] = i * j;
+        }
+    }
+
+    int arr_1[4][4]={
+        {1,2},
+        {2,3},
+        {6,7,8},
+        {9,1}
+    };
+    for(int i=0;i<4;++i){
+        for(int j=0;j<4;++j){
+        cout << arr_1[i][j] << endl;
+        }
+    }
+
+    return 0;
+}

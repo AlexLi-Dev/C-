@@ -1,0 +1,47 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+
+/*关于this指针
+    1.解决命名冲突
+    2.this 就可以获取到这个对象本身
+    3.this是通过指针去获取
+*/
+
+//以下为一个例子
+/*
+class Hero{
+
+public:
+    Hero(int hp){
+        hp = hp;
+        //局部变量与形参同名时，局部变量或被隐藏
+    }
+    int hp;
+
+};
+*/
+class Hero{
+
+public:
+    Hero(int hp){
+        this->hp = hp;
+        cout << this << endl;
+        cout << (*this).hp << endl;
+    }
+    int hp;
+
+};
+
+
+int main(){
+    Hero h(100);
+    cout << h.hp << endl;
+    cout << &h << endl;
+    //cout <<(*(&h)).hp >> endl;
+    return 0;
+}

@@ -1,0 +1,92 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+
+
+
+/*
+    定义：
+    static 类型 变量名;
+    1. 所有的对象共享
+    2. 编译阶段分配内存
+    3. 需要在类中进行声明，在类外进行初始化
+*/
+
+/*
+class Hero{
+
+public:
+    Hero(){
+       m_Name = "英雄";
+       m_Hp = 100;
+    }
+
+    ~Hero(){
+        
+    }
+
+    static int m_HeroCount;
+
+private:
+    string m_Name;
+    int m_Hp;
+
+};
+
+//int Hero::m_HeroCount = 100;
+
+int main(){
+    Hero h;
+    cout << h.m_HeroCount << endl;
+    h.m_HeroCount=101;
+    cout << Hero::m_HeroCount << endl;
+//    cout << h::m_HeroCount << endl; // ::这🀄️方式只能用于取类变量
+    cout << h.m_HeroCount << endl;//发现静态变量在类中实现了共享的特性，而且内存地址是一样的
+    printf("h.m_HeroCount address %p\n",&h.m_HeroCount);
+    printf("Hero::m_HeroCount address %p\n",&Hero::m_HeroCount);
+    cout <<&(Hero::m_HeroCount) << endl;
+    return 0;
+}
+*/
+
+
+
+//静态成员函数
+
+class Hero{
+    
+public:
+    Hero(){
+        m_name = "英雄";
+        m_Hp = 100;
+    }
+    ~Hero(){
+    }
+
+    static int m_HeroCount;
+   //静态函数只能调用静态变量 
+    static int GetHeroCount(){
+        m_HeroCount++;
+        return m_HeroCount;
+    }
+private:
+    string m_name;
+    int m_Hp = 100;
+
+};
+
+int Hero::m_HeroCount = 0;//静态变量声明，一定要初始化，不然会编译会报错
+
+
+
+
+int main(){
+    Hero h;
+    int a = h.GetHeroCount();
+    cout << a << endl;
+    return 0;
+}

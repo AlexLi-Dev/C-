@@ -1,0 +1,41 @@
+#include<iostream>
+#include<iomanip>
+
+using namespace std;
+
+//结构体定义
+
+
+struct Book{
+    string name;
+    double price;
+    int value;
+}cpp;
+
+
+int main(){
+    Book c;
+    c.name = "c语言程序设计";
+    c.price = 99.9;
+    c.value = 10;
+    cout << c.name << "\t" << c.price << endl;
+
+    Book py = {
+        "python编程",
+        59.9,
+        10,
+    };
+    cout << py.name << '\t' << py.price << endl;
+
+    cpp.name = "c++";
+    cpp.price = 39.9;
+    cout << cpp.name << '\t' << cpp.price << endl;
+
+
+    //结构体指针
+    Book *pb = &c;
+    pb->name="c++";
+//    (*pb).name = "haha";
+    cout << c.name << "\t" << c.price << endl;
+    return 0;
+}

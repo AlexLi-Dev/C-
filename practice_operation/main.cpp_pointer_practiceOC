@@ -1,0 +1,28 @@
+#include<iostream>
+#include<iomanip>
+using namespace std;
+
+string getHex(int x){
+    char buff[10];
+    sprintf_s(buff, "%X",(x & 0xFFFF));
+    return (string)buff;
+} 
+
+int main(){
+    int a[3][4]={
+    {1,2,3,4},
+    {4,5,6,7},
+    {8,9,10,11}
+    };
+    for(int i=0;i<3;++i){
+        for(int j=0;j<4;++j){
+            int* p=&a[i][j];
+            if (j) {
+            cout <<",";
+            }
+            cout << (void *)p;
+        }
+        cout << endl;
+    }
+    return 0;
+}

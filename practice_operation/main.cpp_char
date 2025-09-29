@@ -1,0 +1,25 @@
+#include<iostream>
+#include<iomanip>
+using namespace std;
+
+int main(){
+    // 字符型
+    char c1 = 'y';
+    string str1 = "hello world";
+    cout << c1 << endl;
+    //将字符变成大写
+    cout << uppercase << c1 << endl;
+    //设置字符宽度
+    cout << setw(5) << c1 << endl;
+    //设置填充字符
+    cout <<setfill('0') << static_cast<int>(static_cast<unsigned char>(c1)) << endl;
+    cout << sizeof(c1) << endl;
+    cout << int(c1) << endl;
+    cout << (int)c1 << endl;
+    //设置前缀显示
+    cout << "hex: " << showbase <<hex<<static_cast<int>(c1) << endl;
+    cout << "---------------" << endl;
+    cout << str1 <<endl;
+    cout << sizeof(str1) << endl;
+    return 0;
+}

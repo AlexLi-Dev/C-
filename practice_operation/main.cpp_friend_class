@@ -1,0 +1,38 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<algorithm>
+
+using namespace std;
+
+class People;
+
+class PeopleFriend{
+public:
+    PeopleFriend(){}
+    void visit(People* p);
+};
+
+class People{
+    friend class PeopleFriend;
+public:
+    People(): m_House("别墅"),m_Car("法拉利") {}
+    string m_House;
+private:
+    string m_Car;
+
+};
+
+
+void PeopleFriend::visit(People* p){
+    cout << "你的好朋友来看你" <<p->m_House <<endl;
+    cout << "你的好朋友来看你" <<p->m_Car <<endl;
+   
+    }
+
+int main(){
+    People p;
+    PeopleFriend pf;
+    pf.visit(&p);
+    return 0;
+}

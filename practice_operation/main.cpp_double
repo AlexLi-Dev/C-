@@ -1,0 +1,58 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+/*
+    1Byte=8bit
+    short 2Byte 00
+    int   4Byte 00 
+    long  4Byte 00
+    long long 8Byte 00
+    
+    每一种数据类型的数值范围就是一个环
+    如果说shour类型最大为32767，那么当我们的值为32768时，就会返回-32767，而这种相信叫溢出
+*/
+
+
+int main(){
+/*
+    int a12_ = 1314;
+    string _usename = "lutong";
+    int a12cc = 12;
+    cout << a12_ << endl;
+    cout << _usename << endl;
+    cout << a12cc << endl;
+*/
+
+//------------------
+
+/*
+
+    short v1 = 1;
+    int v2 = 1;
+    long v3 = 1;
+    long long v4 = 1;
+    cout <<"如下变量占内存大小如下:" << "\n\n\n";
+    cout << "\tv1 sizeof=" << sizeof(v1) <<endl;
+    cout << "\tv2 sizeof=" << sizeof(v2) <<endl;
+    cout << "\tv3 sizeof=" << sizeof(v3) <<endl;
+    std::cout << "\tv4 sizeof=" << sizeof(v4) <<endl;
+*/
+
+//------------------
+
+/*
+    float  4Byte 0000
+    double 8Byte 00000000
+
+*/
+
+    float a = 3.1415926;
+    double b = 3.1415926;
+    double c = 1.5e5;
+    //setpresision()用于精度控制
+    cout <<setprecision(7)<< a << endl;
+    cout << setprecision(10) <<b << endl;
+    cout << c << endl;
+    return 0;
+}
